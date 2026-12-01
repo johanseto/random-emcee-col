@@ -5,6 +5,32 @@ Consulta los participantes de Red Bull Batalla por competencia y año.
 El catálogo incluye las ediciones 2021–2026 de Colombia y la Final Internacional.
 La edición internacional de 2025 corresponde al evento especial *Nueva Historia*.
 
+## Funcionamiento
+
+El proyecto ofrece comandos de terminal y módulos de JavaScript para consultar
+los participantes por competencia y año. Los datos se mantienen en
+`src/participants.js`.
+
+```mermaid
+flowchart TD
+    A["CLI Colombia: bin/global.js"] --> C["src/cli.js: runCli"]
+    B["CLI Internacional: bin/international.js"] --> C
+    C --> D{"¿Se indicó el año?"}
+    D -->|Sí| F["Consultar competencia y año"]
+    D -->|No, terminal interactiva| E["Mostrar años disponibles y pedir selección"]
+    E --> F
+    D -->|No, sin terminal interactiva| G["Mostrar años disponibles e instrucciones; terminar"]
+
+    H["API JavaScript: randomMsg(year) o getParticipants(year)"] --> I["Consultar competencia y año"]
+    F --> J["src/participants.js: buscar en los rosters"]
+    I --> J
+    J --> K{"¿Existe la competencia y el año?"}
+    K -->|No| L["Informar error"]
+    K -->|Sí, CLI| M["Imprimir la lista de participantes"]
+    K -->|Sí, getParticipants| N["Devolver la lista de participantes"]
+    K -->|Sí, randomMsg| O["Elegir un participante al azar, imprimirlo y devolverlo"]
+```
+
 ## Uso
 
 ```bash
